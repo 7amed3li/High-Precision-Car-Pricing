@@ -49,5 +49,5 @@ The system has been rigorously tested on synthetic datasets with complex non-lin
 3.  Load a dataset (e.g., `car_price_medium_2k.csv`) and click **"Auto Select Best Model"**.
 
 ---
-**Senior Year Project - Computer Engineering**
+
 *Developed to bridge the gap between academic theory and real-world business applications.*
