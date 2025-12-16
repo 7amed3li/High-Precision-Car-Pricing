@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs and Reports
+*.log
+run_report.json
+
+# Model Artifacts
+catboost_info/
+*.pkl
+*.model
+
+# Large Data (Optional, keeping csvs for now as requested, but usually excluded)
+# *.csv

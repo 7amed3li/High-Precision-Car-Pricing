@@ -1,0 +1,8 @@
+pandas
+scikit-learn
+xgboost
+PyQt5
+matplotlib
+numpy
+catboost
+lightgbm

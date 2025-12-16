@@ -1,0 +1,24 @@
+# Model Default Hyperparameters
+
+These are the current "Expert Settings" hardcoded in [logic/model_trainer.py](file:///c:/Users/Hp/OneDrive/Desktop/Optimizasyon/logic/model_trainer.py). These settings were chosen to balance **Accuracy (CV Score)** and **Generalization (Test Score)**.
+
+## 1. Linear Models
+| Model | Parameters | Notes |
+| :--- | :--- | :--- |
+| **Linear Regression** | `PolynomialFeatures(degree=2)` <br> `Ridge(alpha=1.0)` | Uses Degree 2 polynomials to capture curves. Ridge Regularization prevents explosion. |
+
+## 2. Tree Ensembles (Optimized)
+| Model | Parameters | Purpose of Optimization |
+| :--- | :--- | :--- |
+| **Random Forest** | `n_estimators=500` <br> `max_depth=15` <br> `min_samples_split=5` | **Reduced Depth (was 20)** & **Min Samples** prevents memorizing single cars. |
+| **Extra Trees** | `n_estimators=1000` <br> `max_depth=12` <br> `min_samples_leaf=2` <br> `max_features=0.8` | **Max Depth 12** (was None) & **Max Feat 0.8** forces it to learn general patterns, not noise. |
+| **Gradient Boosting** | `n_estimators=800` <br> `learning_rate=0.03` <br> `max_depth=4` <br> `subsample=0.8` | **Subsample 0.8** prevents overfitting by using only 80% of data per tree. |
+| **XGBoost** | `n_estimators=1000` <br> `learning_rate=0.03` <br> `max_depth=4` <br> `colsample_bytree=0.7` <br> `subsample=0.7` <br> `reg_alpha=0.5` | **Aggressive Regularization**: Uses 70% features/data and L1 regularization to handle small datasets. |
+| **CatBoost** | `iterations=2000` <br> `learning_rate=0.03` <br> `depth=6` | Optimized for categorical features. |
+| **LightGBM** | `n_estimators=1000` <br> `learning_rate=0.03` <br> `max_depth=5` | Efficient gradient boosting. |
+
+## 3. Other Algorithms
+| Model | Parameters | Notes |
+| :--- | :--- | :--- |
+| **KNN** | `n_neighbors=3` <br> `weights='distance'` <br> `p=1` (Manhattan) | Manhattan distance works better for price estimation than Euclidean. |
+| **Stacking Ensemble** | **Voters:** Extra Trees, CatBoost, XGBoost, LightGBM <br> **Method:** `VotingRegressor` (Soft Vote) | Averages the powerful non-linear models for maximum stability. |
